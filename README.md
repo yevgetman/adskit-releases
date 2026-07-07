@@ -7,6 +7,8 @@ code lives in the private `yevgetman/adskit` repo.
 
 Current version: **0.1.0** for macOS Apple Silicon (`arm64`).
 
+Start here: **[`GETTING_STARTED.md`](GETTING_STARTED.md)**.
+
 ## What You Get
 
 `adsKit` is a command-line control layer for Meta ads. It keeps ad account
@@ -28,12 +30,12 @@ This release installs a compiled `adskit` command. It does not include:
 - macOS on Apple Silicon (`arm64`)
 - Meta's `meta` CLI available on `PATH`
 - macOS `security` CLI, included with macOS
+- A Meta ad account you have permission to manage
 - A Meta system-user token stored locally by the operator
 
 ## Install
 
-From the [latest release](../../releases/latest), download these files into one
-folder:
+From the [latest release](../../releases/latest), download these files into one folder:
 
 - `install.sh`
 - `VERSION`
@@ -54,8 +56,10 @@ Verify:
 
 ```sh
 adskit --version
-adskit doctor --workspace <path-to-workspace>
 ```
+
+Then follow **[`GETTING_STARTED.md`](GETTING_STARTED.md)** to create/import a
+workspace, store your Meta token, and run `adskit doctor`.
 
 ## Sharing Workspaces
 
@@ -70,6 +74,16 @@ adskit profile export --account <account-key> --workspace <workspace-dir> --out 
 The profile package contains shareable account configuration and referenced
 creative assets. It must not contain Meta tokens, Keychain entries, or local
 auth state. The recipient imports the profile and stores their own Meta token.
+
+## Safety Model
+
+adsKit is designed around dry-runs and explicit confirmation:
+
+- `plan`, `preview`, and `report` are read-only.
+- `sync` is a dry-run unless `--apply` is passed.
+- Spend-affecting changes still require confirmation.
+- New Meta resources are created paused.
+- Live drift blocks blind overwrite.
 
 ## Support
 
