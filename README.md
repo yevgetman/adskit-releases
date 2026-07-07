@@ -1,0 +1,82 @@
+# adsKit Releases
+
+Public binary release channel for **adsKit**.
+
+This repo ships compiled runtime artifacts and install metadata only. The source
+code lives in the private `yevgetman/adskit` repo.
+
+Current version: **0.1.0** for macOS Apple Silicon (`arm64`).
+
+## What You Get
+
+`adsKit` is a command-line control layer for Meta ads. It keeps ad account
+configuration in local workspaces, plans changes before applying them, and keeps
+spend-affecting actions behind explicit confirmation.
+
+This release installs a compiled `adskit` command. It does not include:
+
+- adsKit source code
+- user workspaces
+- `ads.yaml` / `adskit.lock`
+- creative assets
+- Meta access tokens
+- Keychain state
+- Meta's Ads CLI
+
+## Prerequisites
+
+- macOS on Apple Silicon (`arm64`)
+- Meta's `meta` CLI available on `PATH`
+- macOS `security` CLI, included with macOS
+- A Meta system-user token stored locally by the operator
+
+## Install
+
+From the [latest release](../../releases/latest), download these files into one
+folder:
+
+- `install.sh`
+- `VERSION`
+- `SHA256SUMS`
+- `adskit-runtime-0.1.0-macos-arm64.tar.gz`
+
+Then run:
+
+```sh
+sh install.sh
+```
+
+The installer verifies the checksum, installs the compiled runtime under
+`~/.adskit-runtime/<version>/`, and points `~/.local/bin/adskit` at the compiled
+binary.
+
+Verify:
+
+```sh
+adskit --version
+adskit doctor --workspace <path-to-workspace>
+```
+
+## Sharing Workspaces
+
+The runtime and workspace are separate. To share an ad account configuration
+without sharing source code or tokens, use adsKit profile export/import from a
+machine that already has access:
+
+```sh
+adskit profile export --account <account-key> --workspace <workspace-dir> --out <account-key>.adskit-profile.zip
+```
+
+The profile package contains shareable account configuration and referenced
+creative assets. It must not contain Meta tokens, Keychain entries, or local
+auth state. The recipient imports the profile and stores their own Meta token.
+
+## Support
+
+This is an early macOS-only runtime release. Report install/runtime issues to
+the adsKit maintainers with:
+
+```sh
+adskit --version
+adskit doctor --workspace <path-to-workspace>
+```
