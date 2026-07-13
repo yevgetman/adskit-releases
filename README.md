@@ -5,7 +5,7 @@ Public binary release channel for **adsKit**.
 This repo ships compiled runtime artifacts and install metadata only. The source
 code lives in the private `yevgetman/adskit` repo.
 
-Current version: **0.1.0** for macOS Apple Silicon (`arm64`).
+Current version: **0.1.1** for macOS Apple Silicon (`arm64`).
 
 Start here: **[`GETTING_STARTED.md`](GETTING_STARTED.md)**.
 
@@ -40,7 +40,7 @@ From the [latest release](../../releases/latest), download these files into one 
 - `install.sh`
 - `VERSION`
 - `SHA256SUMS`
-- `adskit-runtime-0.1.0-macos-arm64.tar.gz`
+- `adskit-runtime-0.1.1-macos-arm64.tar.gz`
 
 Then run:
 

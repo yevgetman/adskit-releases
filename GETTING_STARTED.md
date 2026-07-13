@@ -30,7 +30,7 @@ into one folder:
 - `install.sh`
 - `VERSION`
 - `SHA256SUMS`
-- `adskit-runtime-0.1.0-macos-arm64.tar.gz`
+- `adskit-runtime-0.1.1-macos-arm64.tar.gz`
 
 Run:
 
