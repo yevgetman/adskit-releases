@@ -1,9 +1,9 @@
 # adsKit Releases
 
-Public binary release channel for **adsKit**.
+Public, source-free binary release channel for **adsKit**.
 
 This repo ships compiled runtime artifacts and install metadata only. The source
-code lives in the private `yevgetman/adskit` repo.
+code is not distributed through this channel.
 
 Current version: **0.1.1** for macOS Apple Silicon (`arm64`).
 
@@ -25,6 +25,14 @@ This release installs a compiled `adskit` command. It does not include:
 - Keychain state
 - Meta's Ads CLI
 
+## Supported Platform
+
+This release publishes one runtime artifact:
+
+- macOS Apple Silicon (`arm64`)
+
+Intel/Rosetta artifacts are not published in this release channel yet.
+
 ## Prerequisites
 
 - macOS on Apple Silicon (`arm64`)
@@ -35,7 +43,10 @@ This release installs a compiled `adskit` command. It does not include:
 
 ## Install
 
-From the [latest release](../../releases/latest), download these files into one folder:
+From the
+[latest release](https://github.com/yevgetman/adskit-releases/releases/latest),
+download these files into one folder. All files must come from the same release
+version:
 
 - `install.sh`
 - `VERSION`
@@ -58,8 +69,8 @@ Verify:
 adskit --version
 ```
 
-Then follow **[`GETTING_STARTED.md`](GETTING_STARTED.md)** to create/import a
-workspace, store your Meta token, and run `adskit doctor`.
+Then follow **[`GETTING_STARTED.md`](GETTING_STARTED.md)** to store your Meta
+token, create/import a workspace, and run `adskit doctor`.
 
 ## Sharing Workspaces
 

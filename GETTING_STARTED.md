@@ -1,18 +1,28 @@
 # Getting Started With adsKit
 
 This guide is for installing the compiled adsKit runtime from the public release
-channel. It does not require access to the private source repository.
+channel. It does not require source access.
 
 adsKit helps you manage Meta ads from local configuration files. It does not
-create your first Meta Business, ad account, payment method, or access token for
-you. Those remain Meta-side setup steps.
+create your first Meta Business, ad account, payment method, Page, or access
+token. Those remain Meta-side setup steps.
 
-## 1. Verify Meta's CLI
+## 1. Verify Your Mac And Meta CLI
 
-adsKit uses Meta's own `meta` CLI for live Meta reads and writes. The adsKit
-runtime does not bundle it, and the installer checks that it is present.
+This release is for macOS Apple Silicon:
 
-Verify that Meta's CLI is available:
+```sh
+uname -s
+uname -m
+```
+
+Expected:
+
+- `Darwin`
+- `arm64`
+
+adsKit shells out to Meta's own `meta` CLI for live Meta reads and writes. The
+adsKit runtime does not bundle it, and the installer checks that it is present.
 
 ```sh
 meta --help
@@ -25,7 +35,7 @@ instructions, then return here.
 
 Download these files from the
 [latest release](https://github.com/yevgetman/adskit-releases/releases/latest)
-into one folder:
+into one folder. All files must come from the same release version:
 
 - `install.sh`
 - `VERSION`
@@ -38,8 +48,11 @@ Run:
 sh install.sh
 ```
 
-The installer verifies the runtime checksum, installs adsKit under
-`~/.adskit-runtime/<version>/`, and links the command to `~/.local/bin/adskit`.
+The installer:
+
+- verifies the runtime checksum;
+- installs adsKit under `~/.adskit-runtime/<version>/`;
+- links the command to `~/.local/bin/adskit`.
 
 If `~/.local/bin` is not on your `PATH`, the installer prints the line to add to
 your shell config.
@@ -54,42 +67,16 @@ adskit --version
 
 You need:
 
-- A Meta Business Portfolio.
-- A Meta ad account with a payment method.
-- Permission to manage that ad account.
-- A Meta system-user token with the required ad account and Business assets.
-- A Facebook Page identity if you are creating Page-backed creatives.
+- a Meta Business Portfolio;
+- a Meta ad account with a payment method;
+- permission to manage that ad account;
+- a Meta system-user token with ad account and Business asset permissions;
+- a Facebook Page identity if you are creating Page-backed creatives.
 
 Keep the token private. Do not put it in `ads.yaml`, `adskit.lock`, shell
 history, shared docs, or profile exports.
 
-## 4. Create Or Import A Workspace
-
-An adsKit workspace is a folder containing:
-
-- `ads.yaml` - desired ad account/campaign/creative state.
-- `adskit.lock` - Meta ID mappings and sync memory.
-- `assets/` - optional creative files referenced by `ads.yaml`.
-
-If someone gave you an adsKit profile package, import it:
-
-```sh
-mkdir -p ~/adskit-workspaces
-adskit profile import account.adskit-profile.zip --workspace ~/adskit-workspaces/account
-```
-
-If you are starting from an existing live Meta account, create an empty folder
-and adopt the live structure:
-
-```sh
-mkdir -p ~/adskit-workspaces/account
-cd ~/adskit-workspaces/account
-adskit adopt --account account --account-id act_123456789 --business-id 123456789
-```
-
-Use your real account key, ad account ID, and Business ID.
-
-## 5. Store Your Meta Token
+## 4. Store Your Meta Token
 
 Store your token in the macOS Keychain:
 
@@ -107,6 +94,59 @@ adskit auth list
 adskit accounts list
 ```
 
+## 5. Create Or Import A Workspace
+
+An adsKit workspace is a folder containing:
+
+- `ads.yaml` - desired ad account/campaign/creative state;
+- `adskit.lock` - Meta ID mappings and sync memory;
+- `assets/` - optional creative files referenced by `ads.yaml`.
+
+Keep workspaces private. They can contain real account IDs, campaign structure,
+and creative assets.
+
+### Option A: Import A Shared Profile
+
+If someone gave you an adsKit profile package:
+
+```sh
+mkdir -p ~/adskit-workspaces
+adskit profile import account.adskit-profile.zip --workspace ~/adskit-workspaces/account
+```
+
+Profile packages are meant to include shareable account configuration and
+referenced assets. They must not include Meta tokens, Keychain entries, or local
+auth state.
+
+### Option B: Adopt An Existing Meta Account
+
+Use this when the ad account already has live campaigns/ad sets/ads and you want
+adsKit to start from that reality:
+
+```sh
+mkdir -p ~/adskit-workspaces/account
+cd ~/adskit-workspaces/account
+adskit adopt --account account --account-id act_1234567890 --business-id 1234567890
+```
+
+Use your real account key, ad account ID, and Business ID. The account key is a
+local nickname; it does not need to match Meta's account name.
+
+### Option C: Start With An Empty Workspace
+
+Create `~/adskit-workspaces/account/ads.yaml`:
+
+```yaml
+version: 1
+accounts:
+  account:
+    meta_account_id: act_1234567890
+    meta_business_id: "1234567890"
+    campaigns: {}
+```
+
+Replace the placeholder IDs with your real Meta IDs.
+
 ## 6. Run Doctor
 
 Run a health check against your workspace:
@@ -116,6 +156,12 @@ adskit doctor --workspace ~/adskit-workspaces/account
 ```
 
 This checks the local runtime, Meta CLI, auth profile, manifest, and lockfile.
+
+If your workspace includes a `meta_business_id`, you can also verify Page access:
+
+```sh
+adskit pages list --account account --workspace ~/adskit-workspaces/account
+```
 
 ## 7. Preview Before Applying Anything
 
@@ -128,7 +174,7 @@ adskit plan --account account --workspace ~/adskit-workspaces/account
 To view performance:
 
 ```sh
-adskit report performance --account account --workspace ~/adskit-workspaces/account --level campaign
+adskit report performance --account account --workspace ~/adskit-workspaces/account --level campaign --date-preset last_7d
 ```
 
 To preview an ad after it has a live Meta ID:
@@ -163,6 +209,8 @@ created paused, and drift blocks blind overwrite.
   normal macOS session and retry.
 - `pages list` cannot find a Page: confirm the Business owns or has access to
   the Page and the system user has asset permissions.
+- `artifact not found`: confirm you downloaded the runtime tarball for your
+  Mac architecture from the same release as `VERSION` and `SHA256SUMS`.
 
 ## What To Send When Asking For Help
 
