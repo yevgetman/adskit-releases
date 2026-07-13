@@ -7,6 +7,11 @@ adsKit helps you manage Meta ads from local configuration files. It does not
 create your first Meta Business, ad account, payment method, Page, or access
 token. Those remain Meta-side setup steps.
 
+adsKit is intended to be used by and with an agent. Humans can run the CLI
+directly, but the preferred workflow is for an agent to edit the workspace,
+run dry-run plans, explain what will change, ask for approval, apply, and
+verify.
+
 ## 1. Verify Your Mac And Meta CLI
 
 This release is for macOS Apple Silicon:
@@ -40,7 +45,7 @@ into one folder. All files must come from the same release version:
 - `install.sh`
 - `VERSION`
 - `SHA256SUMS`
-- `adskit-runtime-0.1.1-macos-arm64.tar.gz`
+- `adskit-runtime-0.1.2-macos-arm64.tar.gz`
 
 Run:
 
@@ -199,6 +204,12 @@ adskit sync --account account --workspace ~/adskit-workspaces/account --apply
 
 Spend-affecting changes still require explicit confirmation. New objects are
 created paused, and drift blocks blind overwrite.
+
+## 9. Continue With The Usage Guide
+
+For a fuller agent-oriented guide to configuration, manifest structure,
+available commands, reporting, tracking datasets, previews, profile sharing,
+and drift handling, read **[`USAGE.md`](USAGE.md)**.
 
 ## Common Issues
 

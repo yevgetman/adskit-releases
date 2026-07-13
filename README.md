@@ -5,15 +5,22 @@ Public, source-free binary release channel for **adsKit**.
 This repo ships compiled runtime artifacts and install metadata only. The source
 code is not distributed through this channel.
 
-Current version: **0.1.1** for macOS Apple Silicon (`arm64`).
+Current version: **0.1.2** for macOS Apple Silicon (`arm64`).
 
 Start here: **[`GETTING_STARTED.md`](GETTING_STARTED.md)**.
+
+For setup, configuration, command examples, and agent-oriented operating
+guidance, see **[`USAGE.md`](USAGE.md)**.
 
 ## What You Get
 
 `adsKit` is a command-line control layer for Meta ads. It keeps ad account
 configuration in local workspaces, plans changes before applying them, and keeps
 spend-affecting actions behind explicit confirmation.
+
+adsKit is meant to be used by and with an agent. Direct CLI use is supported,
+but the intended workflow is for an agent to edit the workspace, run dry-run
+plans, explain changes, request approval for live writes, apply, and verify.
 
 This release installs a compiled `adskit` command. It does not include:
 
@@ -51,7 +58,7 @@ version:
 - `install.sh`
 - `VERSION`
 - `SHA256SUMS`
-- `adskit-runtime-0.1.1-macos-arm64.tar.gz`
+- `adskit-runtime-0.1.2-macos-arm64.tar.gz`
 
 Then run:
 
@@ -70,7 +77,8 @@ adskit --version
 ```
 
 Then follow **[`GETTING_STARTED.md`](GETTING_STARTED.md)** to store your Meta
-token, create/import a workspace, and run `adskit doctor`.
+token, create/import a workspace, and run `adskit doctor`. For full usage
+examples, continue to **[`USAGE.md`](USAGE.md)**.
 
 ## Sharing Workspaces
 
