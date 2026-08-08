@@ -7,10 +7,13 @@ code is not distributed through this channel.
 
 Current version: **0.1.2** for macOS Apple Silicon (`arm64`).
 
-Start here: **[`GETTING_STARTED.md`](GETTING_STARTED.md)**.
+Start with the **[`documentation map`](DOCUMENTATION.md)** or go directly to:
 
-For setup, configuration, command examples, and agent-oriented operating
-guidance, see **[`USAGE.md`](USAGE.md)**.
+- **[`GETTING_STARTED.md`](GETTING_STARTED.md)** — binary installation and first plan.
+- **[`HUMAN_SETUP.md`](HUMAN_SETUP.md)** — Meta, billing, permissions, and token steps.
+- **[`AGENT_SETUP.md`](AGENT_SETUP.md)** — safe agent-led configuration.
+- **[`PROFILE_HANDOFF.md`](PROFILE_HANDOFF.md)** — collaborator export/import.
+- **[`USAGE.md`](USAGE.md)** — manifest and command reference.
 
 ## What You Get
 
@@ -58,7 +61,7 @@ version:
 - `install.sh`
 - `VERSION`
 - `SHA256SUMS`
-- `adskit-runtime-0.1.2-macos-arm64.tar.gz`
+- `adskit-runtime-<version>-macos-arm64.tar.gz`
 
 Then run:
 
@@ -76,9 +79,8 @@ Verify:
 adskit --version
 ```
 
-Then follow **[`GETTING_STARTED.md`](GETTING_STARTED.md)** to store your Meta
-token, create/import a workspace, and run `adskit doctor`. For full usage
-examples, continue to **[`USAGE.md`](USAGE.md)**.
+Then follow **[`GETTING_STARTED.md`](GETTING_STARTED.md)** to install Meta's
+CLI, store your Meta token, create/import a workspace, and run `adskit doctor`.
 
 ## Sharing Workspaces
 
@@ -93,6 +95,8 @@ adskit profile export --account <account-key> --workspace <workspace-dir> --out 
 The profile package contains shareable account configuration and referenced
 creative assets. It must not contain Meta tokens, Keychain entries, or local
 auth state. The recipient imports the profile and stores their own Meta token.
+Follow the tested sender/recipient procedure in
+**[`PROFILE_HANDOFF.md`](PROFILE_HANDOFF.md)**.
 
 ## Safety Model
 

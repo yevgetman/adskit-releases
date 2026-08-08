@@ -1,5 +1,9 @@
 # Using adsKit
 
+For a first installation, begin with [`GETTING_STARTED.md`](GETTING_STARTED.md).
+An agent configuring a new user should follow
+[`AGENT_SETUP.md`](AGENT_SETUP.md) before using this reference.
+
 adsKit is designed to be operated by an agent with a human approving intent and
 spend-affecting changes. A person can run the CLI directly, but the normal
 workflow is:
@@ -267,7 +271,9 @@ adskit profile import account.adskit-profile.zip --workspace ~/adskit-workspaces
 ```
 
 Profile exports must not contain Meta tokens, Keychain entries, or local auth
-state. Recipients store their own token.
+state. Recipients store their own token. For the complete sender/recipient
+sequence, including Meta permissions and the expected all-`NOOP` verification,
+see [`PROFILE_HANDOFF.md`](PROFILE_HANDOFF.md).
 
 ### Manage Tracking Datasets
 
@@ -306,3 +312,10 @@ Resolution options:
   manifest and the Page identity is available to the token.
 - `artifact not found`: download `install.sh`, `VERSION`, `SHA256SUMS`, and the
   runtime tarball from the same GitHub release.
+
+## Cross-references
+
+- Documentation map: [`DOCUMENTATION.md`](DOCUMENTATION.md)
+- Human Meta setup: [`HUMAN_SETUP.md`](HUMAN_SETUP.md)
+- Agent setup procedure: [`AGENT_SETUP.md`](AGENT_SETUP.md)
+- Collaborator profile handoff: [`PROFILE_HANDOFF.md`](PROFILE_HANDOFF.md)

@@ -12,7 +12,15 @@ directly, but the preferred workflow is for an agent to edit the workspace,
 run dry-run plans, explain what will change, ask for approval, apply, and
 verify.
 
-## 1. Verify Your Mac And Meta CLI
+## Choose Your Setup Path
+
+- New organization or missing Meta assets: complete
+  [`HUMAN_SETUP.md`](HUMAN_SETUP.md) first.
+- Agent-led setup: give the agent [`AGENT_SETUP.md`](AGENT_SETUP.md).
+- Existing configured account from a collaborator: follow
+  [`PROFILE_HANDOFF.md`](PROFILE_HANDOFF.md).
+
+## 1. Verify Your Mac And Install Meta CLI
 
 This release is for macOS Apple Silicon:
 
@@ -33,8 +41,17 @@ adsKit runtime does not bundle it, and the installer checks that it is present.
 meta --help
 ```
 
-If that command is missing, install Meta's Ads CLI using Meta's current
-instructions, then return here.
+If that command is missing, install the compatible Meta CLI in an isolated
+tool environment:
+
+```sh
+brew install uv
+uv tool install "meta-ads==1.1.0"
+meta --version
+```
+
+adsKit currently targets `meta-ads` 1.1.0 and its `meta` command. Do not
+substitute the similarly named third-party `meta-ads-cli` package.
 
 ## 2. Install The adsKit Runtime
 
@@ -45,7 +62,7 @@ into one folder. All files must come from the same release version:
 - `install.sh`
 - `VERSION`
 - `SHA256SUMS`
-- `adskit-runtime-0.1.2-macos-arm64.tar.gz`
+- `adskit-runtime-<version>-macos-arm64.tar.gz`
 
 Run:
 
@@ -210,6 +227,13 @@ created paused, and drift blocks blind overwrite.
 For a fuller agent-oriented guide to configuration, manifest structure,
 available commands, reporting, tracking datasets, previews, profile sharing,
 and drift handling, read **[`USAGE.md`](USAGE.md)**.
+
+## Cross-references
+
+- Documentation map: [`DOCUMENTATION.md`](DOCUMENTATION.md)
+- Human-only Meta setup: [`HUMAN_SETUP.md`](HUMAN_SETUP.md)
+- Agent-led setup: [`AGENT_SETUP.md`](AGENT_SETUP.md)
+- Collaborator import/export: [`PROFILE_HANDOFF.md`](PROFILE_HANDOFF.md)
 
 ## Common Issues
 
